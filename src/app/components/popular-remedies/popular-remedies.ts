@@ -25,7 +25,7 @@ export class PopularRemedies {
       return;
     }
     this.productService
-      .getProducts()
+      .getRemedies()
       .pipe(take(1))
       .subscribe((products) => {
         this.remedies.set(products.slice(0, 6));

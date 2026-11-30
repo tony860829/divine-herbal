@@ -43,5 +43,18 @@ export const routes: Routes = [
     title: 'Remedy - Divine Herbal Remedies',
     canActivate: [recipeAccessGuard],
   },
+  {
+    path: 'conditions',
+    loadComponent: () => import('./pages/conditions/conditions').then((c) => c.Conditions),
+    title: 'Conditions - Divine Herbal Remedies',
+    canActivate: [recipeAccessGuard],
+  },
+  {
+    path: 'conditions/:id',
+    loadComponent: () =>
+      import('./pages/condition-detail/condition-detail').then((c) => c.ConditionDetail),
+    title: 'Condition - Divine Herbal Remedies',
+    canActivate: [recipeAccessGuard],
+  },
   { path: '**', redirectTo: '' },
 ];

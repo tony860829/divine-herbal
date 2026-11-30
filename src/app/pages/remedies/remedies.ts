@@ -88,7 +88,7 @@ export class Remedies {
   load(): void {
     this.isLoading.set(true);
     forkJoin({
-      products: this.productService.getProducts(),
+      products: this.productService.getRemedies(),
       categories: this.productService.getCategories(),
     })
       .pipe(

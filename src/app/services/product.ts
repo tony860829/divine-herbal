@@ -21,6 +21,20 @@ export class Product {
       );
   }
 
+  /** Remedies only: every available product outside the Conditions category. */
+  getRemedies(): Observable<IProduct[]> {
+    return this.getProducts().pipe(map((products) => products.filter((p) => !this.isCondition(p))));
+  }
+
+  /** Conditions only: available products in the Conditions category. */
+  getConditions(): Observable<IProduct[]> {
+    return this.getProducts().pipe(map((products) => products.filter((p) => this.isCondition(p))));
+  }
+
+  isCondition(product: IProduct): boolean {
+    return product.categoryProductId === environment.CONDITIONS_CATEGORY_ID;
+  }
+
   getProduct(id: number): Observable<IProduct> {
     return this.http.get<IProduct>(`${this.URL}/Check/product/${id}?token=${this.token}`);
   }

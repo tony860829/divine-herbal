@@ -87,8 +87,10 @@
 
 .detail-info {
   .detail-title {
-    font-family: var(--font-heading);
-    font-size: 2.2rem;
+    font-family: var(--font-remedy);
+    font-weight: 400;
+    font-size: 2.6rem;
+    line-height: 1.2;
     color: var(--color-primary-dark);
     margin-bottom: 1.25rem;
   }

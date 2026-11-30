@@ -41,7 +41,7 @@ export class Categories {
       return;
     }
     forkJoin({
-      products: this.productService.getProducts(),
+      products: this.productService.getRemedies(),
       categories: this.productService.getCategories(),
     })
       .pipe(take(1))

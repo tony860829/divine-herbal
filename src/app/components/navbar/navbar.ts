@@ -37,6 +37,7 @@ import { Translation } from '../../services/translation';
             >Home</a
           >
           <a routerLink="/remedies" routerLinkActive="active">Remedies</a>
+          <a routerLink="/conditions" routerLinkActive="active">Conditions</a>
           <a routerLink="/contact" routerLinkActive="active">Contact</a>
         </nav>
 
@@ -208,6 +209,7 @@ import { Translation } from '../../services/translation';
             >Home</a
           >
           <a routerLink="/remedies" (click)="closeMenu()" routerLinkActive="active">Remedies</a>
+          <a routerLink="/conditions" (click)="closeMenu()" routerLinkActive="active">Conditions</a>
           <a routerLink="/contact" (click)="closeMenu()" routerLinkActive="active">Contact</a>
           @if (authService.isAuthenticated()) {
             <a routerLink="/profile" (click)="closeMenu()">My Profile</a>

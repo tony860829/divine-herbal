@@ -12,6 +12,7 @@
   --font-hero-line2: 'Bilbo Swash Caps', cursive;
   --font-section: 'Bubblegum Sans', cursive;
   --font-heading: 'Playfair Display', serif;
+  --font-remedy: 'Berkshire Swash', cursive; // remedy names, styled after the logo's "Divine"
   --font-body: 'Inter', sans-serif;
   --radius-sm: 0.5rem;
   --radius-md: 1rem;
@@ -155,8 +156,10 @@ button {
     padding: 1.5rem;
 
     h3 {
-      font-family: var(--font-heading);
-      font-size: 1.15rem;
+      font-family: var(--font-remedy);
+      font-weight: 400;
+      font-size: 1.45rem;
+      line-height: 1.25;
       color: var(--color-primary-dark);
       margin-bottom: 0.5rem;
     }

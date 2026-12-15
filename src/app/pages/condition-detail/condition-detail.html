@@ -1,4 +1,12 @@
 <section class="detail-section">
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true">
+    <defs>
+      <linearGradient id="leafFill" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#2f7d1e" />
+        <stop offset="1" stop-color="#8fd14f" />
+      </linearGradient>
+    </defs>
+  </svg>
   <div class="container">
     <a routerLink="/conditions" class="back-link">
       <svg
@@ -29,7 +37,7 @@
         </div>
       </div>
     } @else if (condition(); as condition) {
-      <div class="detail-grid">
+      <div class="detail-grid condition-grid">
         <div class="detail-media">
           @if (pictureUrl()) {
             <div class="detail-image">
@@ -57,13 +65,60 @@
           }
         </div>
 
-        <div class="detail-info">
+        <div class="condition-heading">
           <h1 class="detail-title">{{ condition.name }}</h1>
+          <svg class="leaf" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M6 42C10 22 22 8 44 4c-2 22-14 36-38 38z" fill="url(#leafFill)" />
+            <path
+              d="M8 40C18 30 28 20 40 8"
+              fill="none"
+              stroke="#e8f5dc"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <svg class="swoosh" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M2 18C80 6 190 4 298 14"
+              fill="none"
+              stroke="url(#leafFill)"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
 
-          @if (content().description) {
-            <p class="condition-summary">{{ content().description }}</p>
-          }
+        @if (content().description) {
+          <div class="what-is">
+            <h2 class="what-is__title">
+              <svg class="leaf" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M6 42C10 22 22 8 44 4c-2 22-14 36-38 38z" fill="url(#leafFill)" />
+                <path
+                  d="M8 40C18 30 28 20 40 8"
+                  fill="none"
+                  stroke="#e8f5dc"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+              What Is {{ condition.name }}?
+            </h2>
+            <p>{{ content().description }}</p>
+            <span class="what-is__corner"
+              ><svg class="leaf" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M6 42C10 22 22 8 44 4c-2 22-14 36-38 38z" fill="url(#leafFill)" />
+                <path
+                  d="M8 40C18 30 28 20 40 8"
+                  fill="none"
+                  stroke="#e8f5dc"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                /></svg
+            ></span>
+          </div>
+        }
 
+        <div class="detail-info">
           @if (recommended().length) {
             <div class="condition-block">
               <h2>Recommended Remedies</h2>

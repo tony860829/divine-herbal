@@ -1,6 +1,6 @@
 .hero {
   position: relative;
-  min-height: 520px;
+  min-height: 560px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -20,7 +20,7 @@
   .hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.6) 30%, rgba(255,255,255,0.2) 55%, transparent 100%);
+    background: linear-gradient(180deg, rgba(255,250,238,0.92) 0%, rgba(255,250,238,0.85) 70%, rgba(255,250,238,0.55) 100%);
   }
 }
 
@@ -32,29 +32,72 @@
 }
 
 .hero-text {
-  max-width: 420px;
+  max-width: 560px;
+  text-align: center;
 
   h1 {
     display: flex;
     flex-direction: column;
-    margin-bottom: 1.25rem;
+    align-items: center;
+    margin-bottom: 1rem;
 
     .line1 {
       font-family: var(--font-hero-line1);
-      font-size: 4rem;
-      font-weight: 300;
-      color: var(--color-primary);
-      line-height: 1.1;
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: var(--color-primary-dark);
+      line-height: 1.05;
+      letter-spacing: 0.01em;
     }
 
     .line2 {
+      position: relative;
+      display: inline-block;
       font-family: var(--font-hero-line2);
-      font-size: 3.2rem;
-      font-weight: 500;
-      color: #7E7504;
-      line-height: 1.1;
-      margin-left: 0rem;
-      margin-top: 0.25rem;
+      font-size: 3.4rem;
+      font-weight: 400;
+      line-height: 1.15;
+      padding-right: 2.6rem;
+      background: linear-gradient(180deg, #e2c063 0%, #b8892b 55%, #8a6418 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .line2-leaves {
+      position: absolute;
+      right: 0;
+      top: 0.1em;
+      width: 2.6rem;
+      height: auto;
+    }
+  }
+
+  .hero-subtitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+
+    span {
+      max-width: 15rem;
+    }
+
+    &::before,
+    &::after {
+      content: '';
+      flex: 0 0 2rem;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, #c9a24a);
+    }
+
+    &::after {
+      background: linear-gradient(90deg, #c9a24a, transparent);
     }
   }
 
@@ -62,51 +105,86 @@
     font-family: var(--font-body);
     font-size: 1rem;
     font-weight: 400;
-    color: var(--color-text-light);
-    margin-bottom: 1.75rem;
+    color: #4b5563;
+    margin: 0 auto 1.75rem;
     line-height: 1.7;
-    max-width: 360px;
+    max-width: 480px;
   }
 }
 
 .btn-primary {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  background: var(--color-primary);
+  gap: 0.55rem;
+  background: var(--color-primary-dark);
   color: white;
-  padding: 0.875rem 1.75rem;
+  padding: 0.95rem 1.9rem;
   border-radius: 2rem;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1rem;
   transition: all 0.2s;
   box-shadow: var(--shadow-md);
 
   &:hover {
-    background: var(--color-primary-dark);
+    background: #1f4502;
     transform: translateY(-2px);
     box-shadow: var(--shadow-lg);
+
+    .chevron {
+      transform: translateX(3px);
+    }
   }
 
   svg {
     flex-shrink: 0;
   }
+
+  .chevron {
+    transition: transform 0.2s;
+  }
 }
 
 @media (min-width: 768px) {
   .hero {
-    min-height: 580px;
+    min-height: 600px;
+  }
+
+  .hero-bg .hero-overlay {
+    background: linear-gradient(90deg, rgba(255,250,238,0.94) 0%, rgba(255,250,238,0.8) 35%, rgba(255,250,238,0.35) 60%, transparent 100%);
+  }
+
+  .hero-text {
+    max-width: 600px;
   }
 
   .hero-text h1 .line1 {
-    font-size: 5rem;
+    font-size: 4.6rem;
   }
 
   .hero-text h1 .line2 {
-    font-size: 5rem;
+    font-size: 4.8rem;
+    padding-right: 3.4rem;
+  }
+
+  .hero-text h1 .line2-leaves {
+    width: 3.4rem;
+  }
+
+  .hero-text .hero-subtitle {
+    font-size: 1.25rem;
+    white-space: nowrap;
+
+    span {
+      max-width: none;
+    }
+
+    &::before,
+    &::after {
+      flex-basis: 3.5rem;
+    }
   }
 
   .hero-content {
-    padding-bottom: 9rem;
+    padding-bottom: 8rem;
   }
 }
